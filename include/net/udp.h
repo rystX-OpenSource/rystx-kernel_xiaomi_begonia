@@ -176,12 +176,8 @@ int udp_gro_complete(struct sk_buff *skb, int nhoff, udp_lookup_t lookup);
 void udp_v6_early_demux(struct sk_buff *skb);
 
 struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
-<<<<<<< HEAD
-				  netdev_features_t features);
-=======
 				  netdev_features_t features,
 				  unsigned int mss, __sum16 check);
->>>>>>> 8636bbe86115ca59cc6833c8cb733bdf33f15c2c
 
 static inline struct udphdr *udp_gro_udphdr(struct sk_buff *skb)
 {
