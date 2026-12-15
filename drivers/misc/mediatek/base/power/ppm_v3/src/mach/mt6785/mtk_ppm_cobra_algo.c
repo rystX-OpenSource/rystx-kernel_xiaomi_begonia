@@ -264,6 +264,7 @@ void ppm_cobra_update_limit(void *user_req)
 
 	req = (struct ppm_policy_req *)user_req;
 	power_budget = req->power_budget;
+	return; // Disable CPU clock power limit
 
 	if (power_budget >= ppm_get_max_pwr_idx())
 		return;
