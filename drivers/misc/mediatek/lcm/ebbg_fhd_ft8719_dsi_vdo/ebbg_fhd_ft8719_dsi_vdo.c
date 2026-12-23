@@ -150,9 +150,9 @@ static struct LCM_setting_table bl_level[] = {
 
 /***********************dfps-ARR start*****************************/
 static struct dynamic_fps_info lcm_dynamic_fps_setting[] = {
-	{DPFS_LEVEL0, 60, 112},
-	{DFPS_LEVEL1, 40, 1350},
-	{DFPS_LEVEL2, 30, 2580},
+	{DPFS_LEVEL0, 75, 111},
+	{DFPS_LEVEL1, 60, 728},
+	{DFPS_LEVEL2, 30, 3812},
 };
 #if 0
 /*
@@ -419,8 +419,8 @@ static void lcm_get_params(struct LCM_PARAMS *params)
 
 	params->dsi.vertical_sync_active = 4;
 	params->dsi.vertical_backporch = 12;
-	params->dsi.vertical_frontporch = 112;
-	params->dsi.vertical_frontporch_for_low_power = 620;
+	params->dsi.vertical_frontporch = 111;
+	params->dsi.vertical_frontporch_for_low_power = 1363;
 	params->dsi.vertical_active_line = FRAME_HEIGHT;
 
 	params->dsi.horizontal_sync_active = 4;
@@ -430,7 +430,7 @@ static void lcm_get_params(struct LCM_PARAMS *params)
 	params->dsi.ssc_disable = 1;
 #ifndef CONFIG_FPGA_EARLY_PORTING
 	/* this value must be in MTK suggested table */
-	params->dsi.PLL_CLOCK = 553;
+	params->dsi.PLL_CLOCK = 691;
 #else
 	params->dsi.pll_div1 = 0;
 	params->dsi.pll_div2 = 0;
@@ -465,7 +465,7 @@ static void lcm_get_params(struct LCM_PARAMS *params)
 	 * will send cmd in LP mode
 	 */
 	params->dsi.dynamic_fps_levels = 3;
-	params->max_refresh_rate = 60;
+	params->max_refresh_rate = 75;
 	params->min_refresh_rate = 30;
 	params->dsi.dfps_need_inform_lcm[LCM_DFPS_FRAME_PREV] = 0;
 	params->dsi.dfps_need_inform_lcm[LCM_DFPS_FRAME_CUR] = 0;
